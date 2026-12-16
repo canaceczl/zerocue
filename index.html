@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>期匣 ZeroCue · 纯离线高敏关键档案与到期预警雷达</title>
+  <meta name="description" content="专为 iPhone 打造的 100% 纯离线本地加密档案与 90 天到期预警雷达。无服务器、无账号、飞行模式全功能可用。">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-title-zh="{zh} {en} · 纯离线高敏关键档案与到期预警雷达" data-title-en="{en} · 100% Offline Encrypted Vault & Expiry Radar">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-icon" src="assets/app-icon.png" alt="ZeroCue App Icon" width="34" height="34">
+        <span class="brand-wordmark">
+          <span class="lang-zh" data-brand-zh>期匣</span>
+          <span class="lang-en" data-brand-en>ZeroCue</span>
+          <span class="brand-wordmark-sub lang-zh" data-brand-en>ZeroCue</span>
+        </span>
+      </a>
+      <nav class="nav-cluster" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li>
+            <a href="index.html" aria-current="page">
+              <span class="lang-zh">概览</span>
+              <span class="lang-en">Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="privacy.html">
+              <span class="lang-zh">隐私政策</span>
+              <span class="lang-en">Privacy</span>
+            </a>
+          </li>
+          <li>
+            <a href="support.html">
+              <span class="lang-zh">技术支持</span>
+              <span class="lang-en">Support</span>
+            </a>
+          </li>
+        </ul>
+        <div class="lang-segment" role="group" aria-label="Language">
+          <button type="button" data-lang-switch="zh" class="is-active" aria-pressed="true">中文</button>
+          <button type="button" data-lang-switch="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-header">
+          <h1 class="hero-title">
+            <span class="lang-zh">重要档案<img class="hero-inline-icon" src="assets/app-icon.png" alt="" width="72" height="72">只留本机</span>
+            <span class="lang-en">Critical records<img class="hero-inline-icon" src="assets/app-icon.png" alt="" width="72" height="72">kept offline</span>
+          </h1>
+          <p class="hero-subtitle">
+            <span class="lang-zh">无服务器、无账号登录的 iPhone 加密档案库与 90 天到期预警雷达，帮你在飞行模式下也能安心管好密码密保、证件换证与周期订阅。</span>
+            <span class="lang-en">An offline iPhone vault and 90-day expiry radar with zero servers and zero accounts, keeping sensitive credentials, IDs, and renewals strictly on your device.</span>
+          </p>
+          <div class="hero-action">
+            <a class="btn-primary" href="support.html">
+              <span class="lang-zh">查看使用说明与支持</span>
+              <span class="lang-en">Explore Support & Setup</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="stage-shell" id="interactive-stage">
+          <div class="stage-toolbar">
+            <div class="stage-tabs" role="tablist" aria-label="Interactive feature preview">
+              <button class="stage-tab" type="button" role="tab" aria-selected="true" data-stage-tab="secret">
+                <span class="lang-zh">密文隔离与自毁复制</span>
+                <span class="lang-en">Masked Secrets & 30s Copy</span>
+              </button>
+              <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage-tab="radar">
+                <span class="lang-zh">90 天到期预警雷达</span>
+                <span class="lang-en">90-Day Expiry Radar</span>
+              </button>
+              <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage-tab="ocr">
+                <span class="lang-zh">截图一键离线提纯</span>
+                <span class="lang-en">Offline OCR Extraction</span>
+              </button>
+            </div>
+            <span class="stage-hint">
+              <span class="lang-zh">直接在下方点击试玩真实交互</span>
+              <span class="lang-en">Click controls below to test live behavior</span>
+            </span>
+          </div>
+
+          <div class="stage-body">
+            <!-- Panel 1: Masked Secrets & 30s Auto-Wipe -->
+            <div class="stage-panel is-active" data-stage-panel="secret">
+              <div class="stage-copy">
+                <h3>
+                  <span class="lang-zh">搜标题秒出，密文原文永不进索引</span>
+                  <span class="lang-en">Fast title search, zero secret indexing</span>
+                </h3>
+                <p>
+                  <span class="lang-zh">密码、恢复码与证件号默认折叠掩码，且在底层 SQLite FTS5 搜索索引中彻底隔离。复制密文仅限本机剪贴板，30 秒后系统自动清空，绝不跨设备同步。</span>
+                  <span class="lang-en">Passwords, recovery phrases, and ID numbers stay masked by default and excluded from full-text search indexes. Copied secrets remain local-only and expire after 30 seconds.</span>
+                </p>
+                <ul class="stage-points">
+                  <li>
+                    <span class="lang-zh">中英同义词盲索引检索，搜「美区」即刻命中相关档案</span>
+                    <span class="lang-en">Bilingual synonym blind-index search without exposing raw secret text</span>
+                  </li>
+                  <li>
+                    <span class="lang-zh">AES-256-GCM 逐条加密落盘，切后台瞬间全窗暖纸遮挡</span>
+                    <span class="lang-en">Per-record AES-256-GCM encryption with instant full-window privacy veil</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="demo-sheet" aria-label="Secret isolation interactive sample">
+                <div class="demo-sheet-head">
+                  <span class="demo-sheet-title">
+                    <span class="lang-zh">美区 Apple ID 主账号</span>
+                    <span class="lang-en">US Apple ID Primary Account</span>
+                  </span>
+                  <span class="demo-sheet-meta">
+                    <span class="lang-zh">账号密保</span>
+                    <span class="lang-en">Credentials</span>
+                  </span>
+                </div>
+                <div class="demo-row">
+                  <div>
+                    <span class="demo-field-label">
+                      <span class="lang-zh">登录邮箱（可搜索）</span>
+                      <span class="lang-en">Login Email (Searchable)</span>
+                    </span>
+                    <span class="demo-field-value">demo.archive@example.com</span>
+                  </div>
+                </div>
+                <div class="demo-row">
+                  <div>
+                    <span class="demo-field-label">
+                      <span class="lang-zh">加密恢复密钥（不进搜索索引）</span>
+                      <span class="lang-en">Recovery Key (Excluded from Search)</span>
+                    </span>
+                    <span class="demo-field-value" id="demo-secret-val">•••• •••• •••• ••••</span>
+                  </div>
+                  <button type="button" class="demo-inline-action" id="demo-reveal-btn">
+                    <span class="lang-zh">显示</span>
+                    <span class="lang-en">Reveal</span>
+                  </button>
+                </div>
+                <div class="demo-row">
+                  <div>
+                    <span class="demo-field-label">
+                      <span class="lang-zh">仅限本机剪贴板</span>
+                      <span class="lang-en">Local-only clipboard</span>
+                    </span>
+                    <span class="demo-field-value" id="demo-wipe-status">
+                      <span class="lang-zh">30 秒后自动清空</span>
+                      <span class="lang-en">Auto-clears in 30s</span>
+                    </span>
+                  </div>
+                  <button type="button" class="demo-inline-action is-accent" id="demo-copy-btn">
+                    <span class="lang-zh">安全复制</span>
+                    <span class="lang-en">Safe Copy</span>
+                  </button>
+                </div>
+                <div class="demo-feedback" id="demo-secret-feedback" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Panel 2: 90-Day Expiry Radar -->
+            <div class="stage-panel" data-stage-panel="radar">
+              <div class="stage-copy">
+                <h3>
+                  <span class="lang-zh">跨分类 90 天到期雷达，续后一键顺延</span>
+                  <span class="lang-en">90-day expiry radar with one-tap rollover</span>
+                </h3>
+                <p>
+                  <span class="lang-zh">不再等扣费短信或机场安检才发现过期。护照换证、签证有效期、车险保单与年度会员统一进入时间轴，15 天内临期自动标红与桌面角标提醒，通知文案严格脱敏。</span>
+                  <span class="lang-en">Track passports, visas, policies, and renewals in one unified timeline. Items due within 15 days surface clearly with anonymized local notifications and one-tap renewal rollover.</span>
+                </p>
+                <ul class="stage-points">
+                  <li>
+                    <span class="lang-zh">续费或换证完成后轻点顺延，自动推进下月、下季或下年</span>
+                    <span class="lang-en">Roll over monthly, quarterly, or annual schedules in a single tap</span>
+                  </li>
+                  <li>
+                    <span class="lang-zh">锁屏推送仅提示到期条数，绝不暴露具体账号与金额</span>
+                    <span class="lang-en">Lock screen alerts stay strictly anonymized without exposing private details</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="demo-sheet" aria-label="Expiry radar interactive sample">
+                <div class="demo-sheet-head">
+                  <span class="demo-sheet-title">
+                    <span class="lang-zh">90 天到期预警时间轴</span>
+                    <span class="lang-en">90-Day Expiry Timeline</span>
+                  </span>
+                  <span class="demo-sheet-meta" id="demo-radar-count">
+                    <span class="lang-zh">2 项待处理</span>
+                    <span class="lang-en">2 upcoming</span>
+                  </span>
+                </div>
+                <div class="demo-row">
+                  <div>
+                    <span class="demo-field-label">
+                      <span class="lang-zh">云端开发工具年费订阅</span>
+                      <span class="lang-en">Annual Cloud Dev Subscription</span>
+                    </span>
+                    <span class="demo-field-value is-urgent" id="demo-sub-due">
+                      <span class="lang-zh">2026-12-23 到期（剩 8 天）</span>
+                      <span class="lang-en">Due 2026-12-23 (8 days left)</span>
+                    </span>
+                  </div>
+                  <button type="button" class="demo-inline-action is-accent" id="demo-rollover-btn">
+                    <span class="lang-zh">顺延下年</span>
+                    <span class="lang-en">Roll Over</span>
+                  </button>
+                </div>
+                <div class="demo-row">
+                  <div>
+                    <span class="demo-field-label">
+                      <span class="lang-zh">个人护照换证提醒</span>
+                      <span class="lang-en">Passport Renewal Check</span>
+                    </span>
+                    <span class="demo-field-value">
+                      <span class="lang-zh">2027-02-10 到期（剩 57 天）</span>
+                      <span class="lang-en">Due 2027-02-10 (57 days left)</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="demo-feedback" id="demo-radar-feedback" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Offline OCR & Extraction -->
+            <div class="stage-panel" data-stage-panel="ocr">
+              <div class="stage-copy">
+                <h3>
+                  <span class="lang-zh">截图与杂乱备忘录，端侧一键提纯建档</span>
+                  <span class="lang-en">Turn screenshots and notes into clean records</span>
+                </h3>
+                <p>
+                  <span class="lang-zh">调用苹果原生端侧文字识别，全程断网从相册截图或苹果备忘录粘贴中提取标题、账号与明确到期日，命中敏感行自动提示抽离为加密字段，原图同步加密归档。</span>
+                  <span class="lang-en">Powered by Apple on-device text recognition, screenshots and pasted notes are parsed offline into titles, accounts, and expiry dates while isolating sensitive lines automatically.</span>
+                </p>
+                <ul class="stage-points">
+                  <li>
+                    <span class="lang-zh">精准过滤手机顶部状态栏，自动识别大字主标题与明确到期日</span>
+                    <span class="lang-en">Filters phone status bars automatically and detects explicit expiry dates</span>
+                  </li>
+                  <li>
+                    <span class="lang-zh">相册原图经 HKDF 派生密钥单独加密入库，零明文落盘</span>
+                    <span class="lang-en">Attached screenshots are encrypted separately with HKDF-derived keys</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="demo-sheet" aria-label="Offline OCR interactive sample">
+                <div class="demo-sheet-head">
+                  <span class="demo-sheet-title">
+                    <span class="lang-zh">粘贴文本与截图提纯演示</span>
+                    <span class="lang-en">Offline Extraction Preview</span>
+                  </span>
+                  <button type="button" class="demo-inline-action is-accent" id="demo-ocr-toggle">
+                    <span class="lang-zh">一键提纯归档</span>
+                    <span class="lang-en">Extract Offline</span>
+                  </button>
+                </div>
+                <div class="demo-row" id="demo-ocr-raw">
+                  <div>
+                    <span class="demo-field-label">
+                      <span class="lang-zh">原始杂乱截图文本</span>
+                      <span class="lang-en">Raw Screenshot Text</span>
+                    </span>
+                    <span class="demo-field-value">家用千兆宽带光猫背面 / 账号 0218842109 / 管理密码 K9p#72mQ / 合约有效期至 2027-06-30</span>
+                  </div>
+                </div>
+                <div class="demo-row" id="demo-ocr-parsed" style="display: none;">
+                  <div>
+                    <span class="demo-field-label">
+                      <span class="lang-zh">已自动分拣至「居家网络」并隔离 1 项密文</span>
+                      <span class="lang-en">Sorted to Home Network with 1 Secret Isolated</span>
+                    </span>
+                    <span class="demo-field-value">标题：家用千兆宽带光猫 · 账号：0218842109 · 密文：[已抽离掩码] · 到期日：2027-06-30</span>
+                  </div>
+                </div>
+                <div class="demo-feedback" id="demo-ocr-feedback" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section">
+      <div class="container editorial-grid">
+        <div>
+          <h2 class="section-heading">
+            <span class="lang-zh">填补「备忘录」与「密码」之间的空白</span>
+            <span class="lang-en">Built for what Notes and Passwords miss</span>
+          </h2>
+          <p class="section-lead">
+            <span class="lang-zh">普通备忘录缺乏字段级防窥与加密隔离，密码管理器又装不下完整的上下文说明、截图原件与换证周期。我们只做这一件高敏小事，并把它做到彻底安心。</span>
+            <span class="lang-en">Standard notes lack field-level masking and clipboard protection, while autofill password managers cannot hold rich context, encrypted scans, and renewal schedules.</span>
+          </p>
+        </div>
+
+        <div class="feature-rows">
+          <div class="feature-row">
+            <h3>
+              <span class="lang-zh">备忘录级全屏富文本写作</span>
+              <span class="lang-en">Full-screen rich text writing</span>
+            </h3>
+            <p>
+              <span class="lang-zh">支持小标题、加粗、删除线、四色荧光笔、五色墨水、待办勾选、项目符号与自动编号，中文拼音输入零打断，同时全面适配 iPhone 竖屏与折叠屏双栏翻阅。</span>
+              <span class="lang-en">Write with headings, bold, strikethrough, highlights, checklists, and numbered lists, with adaptive layouts for standard iPhone screens and foldable dual-column views.</span>
+            </p>
+          </div>
+          <div class="feature-row">
+            <h3>
+              <span class="lang-zh">本人生物识别硬件锁定</span>
+              <span class="lang-en">Hardware-backed biometric lock</span>
+            </h3>
+            <p>
+              <span class="lang-zh">主密钥通过本机钥匙串绑定 Face ID 或 Touch ID，绝不降级为锁屏密码，同时允许你在系统设置中增录替用外貌或第二根指纹而不意外锁死本地档案。</span>
+              <span class="lang-en">The vault master key is bound to device-only Keychain protection requiring Face ID or Touch ID, without silently falling back to a plain device passcode.</span>
+            </p>
+          </div>
+          <div class="feature-row">
+            <h3>
+              <span class="lang-zh">高强度离线加密搬家包</span>
+              <span class="lang-en">Passphrase-encrypted offline backup</span>
+            </h3>
+            <p>
+              <span class="lang-zh">随时可将全部记录、分类与加密图片打包为 .aivault 加密备份文件（60 万轮 PBKDF2 与 AES-256-GCM 认证加密）存至本机「文件」，换机或重装无损迁移。</span>
+              <span class="lang-en">Export all records, custom categories, and encrypted attachments into a portable .aivault archive sealed with 600,000-round PBKDF2 and AES-256-GCM.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="obsidian-section">
+      <div class="container obsidian-grid">
+        <div>
+          <h2 class="section-heading">
+            <span class="lang-zh">100% 零联网，是写进架构里的硬红线</span>
+            <span class="lang-en">Zero networking is enforced at the code level</span>
+          </h2>
+          <p class="section-lead">
+            <span class="lang-zh">不设后端服务器，不嵌入统计或广告 SDK，也不请求无线数据权限。即使你永远开启飞行模式，所有功能依然完整运转。</span>
+            <span class="lang-en">There is no cloud backend, no analytics SDK, and no tracking code. Every single feature operates cleanly in Airplane Mode.</span>
+          </p>
+          <div class="obsidian-icon-pair">
+            <img src="assets/app-icon.png" alt="Light 2.5D Icon" width="72" height="72">
+            <img src="assets/app-icon-dark.png" alt="Dark 2.5D Icon" width="72" height="72">
+            <span class="obsidian-icon-caption">
+              <span class="lang-zh">支持浅色、深色与单色色调三态 2.5D 原生图标</span>
+              <span class="lang-en">Native Light, Dark, and Tinted 2.5D iOS app icons</span>
+            </span>
+          </div>
+        </div>
+
+        <ul class="obsidian-list">
+          <li>
+            <span class="obsidian-term">
+              <span class="lang-zh">网络请求</span>
+              <span class="lang-en">Network calls</span>
+            </span>
+            <span class="obsidian-desc">
+              <span class="lang-zh">全工程零 URLSession / CFNetwork / NWConnection 调用</span>
+              <span class="lang-en">Zero URLSession, CFNetwork, or NWConnection calls across the binary</span>
+            </span>
+          </li>
+          <li>
+            <span class="obsidian-term">
+              <span class="lang-zh">本地加密</span>
+              <span class="lang-en">Local storage</span>
+            </span>
+            <span class="obsidian-desc">
+              <span class="lang-zh">SQLite WAL 模式逐条 AES-256-GCM 密文落盘，磁盘零明文残留</span>
+              <span class="lang-en">SQLite WAL with HKDF + AES-256-GCM per-record encryption, zero plaintext on disk</span>
+            </span>
+          </li>
+          <li>
+            <span class="obsidian-term">
+              <span class="lang-zh">隐私标签</span>
+              <span class="lang-en">App Privacy</span>
+            </span>
+            <span class="obsidian-desc">
+              <span class="lang-zh">不收集任何个人、设备或诊断数据（Data Not Collected）</span>
+              <span class="lang-en">Data Not Collected across all categories in App Store privacy nutrition</span>
+            </span>
+          </li>
+          <li>
+            <span class="obsidian-term">
+              <span class="lang-zh">备份标准</span>
+              <span class="lang-en">Backup format</span>
+            </span>
+            <span class="obsidian-desc">
+              <span class="lang-zh">PBKDF2-HMAC-SHA256 600,000 轮密钥派生 + AES-256-GCM 完整性校验</span>
+              <span class="lang-en">PBKDF2-HMAC-SHA256 (600,000 iterations) + AES-256-GCM authenticated archive</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="container">
+        <h2 class="section-heading">
+          <span class="lang-zh">透明的隐私承诺与随时可达的支持</span>
+          <span class="lang-en">Transparent privacy and direct support</span>
+        </h2>
+        <p>
+          <span class="lang-zh">欢迎在下载前查阅完整的离线隐私政策，或前往技术支持页查看备份搬家与常见问题说明。</span>
+          <span class="lang-en">Read our complete zero-collection privacy policy or visit the support page for backup guidance and troubleshooting.</span>
+        </p>
+        <a class="btn-primary" href="privacy.html">
+          <span class="lang-zh">阅读隐私政策</span>
+          <span class="lang-en">Read Privacy Policy</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="lang-zh">© 2026 <span data-brand-zh>期匣</span> (<span data-brand-en>ZeroCue</span>). 纯离线本地加密档案。</span>
+        <span class="lang-en">© 2026 <span data-brand-en>ZeroCue</span>. 100% Offline Encrypted Personal Vault.</span>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">
+          <span class="lang-zh">隐私政策</span>
+          <span class="lang-en">Privacy Policy</span>
+        </a>
+        <a href="support.html">
+          <span class="lang-zh">技术支持</span>
+          <span class="lang-en">Support</span>
+        </a>
+        <a data-support-email href="mailto:canaceczl@gmail.com">canaceczl@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="brand-config.js"></script>
+  <script>
+    (function initInteractiveStage() {
+      const tabs = document.querySelectorAll("[data-stage-tab]");
+      const panels = document.querySelectorAll("[data-stage-panel]");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.getAttribute("data-stage-tab");
+          tabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+          panels.forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-stage-panel") === target));
+        });
+      });
+
+      const isEn = () => document.documentElement.getAttribute("data-lang") === "en";
+
+      // Demo 1: Reveal & 30s local-only clipboard wipe countdown
+      const revealBtn = document.getElementById("demo-reveal-btn");
+      const secretVal = document.getElementById("demo-secret-val");
+      const copyBtn = document.getElementById("demo-copy-btn");
+      const wipeStatus = document.getElementById("demo-wipe-status");
+      const secretFeedback = document.getElementById("demo-secret-feedback");
+      let revealed = false;
+      let wipeTimer = null;
+
+      if (revealBtn && secretVal) {
+        revealBtn.addEventListener("click", () => {
+          revealed = !revealed;
+          secretVal.textContent = revealed ? "XK7M-92Q4-R8TN-35VP" : "•••• •••• •••• ••••";
+          revealBtn.innerHTML = revealed
+            ? '<span class="lang-zh">遮住</span><span class="lang-en">Mask</span>'
+            : '<span class="lang-zh">显示</span><span class="lang-en">Reveal</span>';
+        });
+      }
+
+      if (copyBtn && wipeStatus && secretFeedback) {
+        copyBtn.addEventListener("click", () => {
+          if (wipeTimer) clearInterval(wipeTimer);
+          let seconds = 30;
+          const renderCountdown = () => {
+            wipeStatus.textContent = isEn() ? `Clearing in ${seconds}s (local only)` : `${seconds} 秒后自动清空（仅限本机）`;
+          };
+          renderCountdown();
+          secretFeedback.textContent = isEn()
+            ? "Simulated local-only clipboard copy started. Universal Clipboard sync is disabled."
+            : "已模拟本机安全复制：不写入通用剪贴板，倒计时结束自动清空。";
+
+          wipeTimer = setInterval(() => {
+            seconds -= 1;
+            if (seconds <= 0) {
+              clearInterval(wipeTimer);
+              wipeTimer = null;
+              wipeStatus.textContent = isEn() ? "Clipboard cleared" : "剪贴板已自动清空";
+              secretFeedback.textContent = isEn() ? "Clipboard scrubbed cleanly." : "剪贴板残留已清零。";
+            } else {
+              renderCountdown();
+            }
+          }, 1000);
+        });
+      }
+
+      // Demo 2: Expiry Radar Rollover
+      const rolloverBtn = document.getElementById("demo-rollover-btn");
+      const subDue = document.getElementById("demo-sub-due");
+      const radarFeedback = document.getElementById("demo-radar-feedback");
+      let rolledOver = false;
+
+      if (rolloverBtn && subDue && radarFeedback) {
+        rolloverBtn.addEventListener("click", () => {
+          rolledOver = !rolledOver;
+          if (rolledOver) {
+            subDue.classList.remove("is-urgent");
+            subDue.innerHTML = '<span class="lang-zh">2027-12-23 到期（已顺延下年）</span><span class="lang-en">Due 2027-12-23 (Rolled over +1 yr)</span>';
+            rolloverBtn.innerHTML = '<span class="lang-zh">撤销演示</span><span class="lang-en">Reset</span>';
+            radarFeedback.textContent = isEn()
+              ? "Moved to next annual cycle and recalculated anonymized local notification."
+              : "已顺延至下一年度周期，并重新排程脱敏本地提醒。";
+          } else {
+            subDue.classList.add("is-urgent");
+            subDue.innerHTML = '<span class="lang-zh">2026-12-23 到期（剩 8 天）</span><span class="lang-en">Due 2026-12-23 (8 days left)</span>';
+            rolloverBtn.innerHTML = '<span class="lang-zh">顺延下年</span><span class="lang-en">Roll Over</span>';
+            radarFeedback.textContent = "";
+          }
+        });
+      }
+
+      // Demo 3: Offline OCR Extraction Toggle
+      const ocrBtn = document.getElementById("demo-ocr-toggle");
+      const ocrRaw = document.getElementById("demo-ocr-raw");
+      const ocrParsed = document.getElementById("demo-ocr-parsed");
+      const ocrFeedback = document.getElementById("demo-ocr-feedback");
+      let parsed = false;
+
+      if (ocrBtn && ocrRaw && ocrParsed && ocrFeedback) {
+        ocrBtn.addEventListener("click", () => {
+          parsed = !parsed;
+          ocrRaw.style.display = parsed ? "none" : "flex";
+          ocrParsed.style.display = parsed ? "flex" : "none";
+          ocrBtn.innerHTML = parsed
+            ? '<span class="lang-zh">查看原文</span><span class="lang-en">Show Raw</span>'
+            : '<span class="lang-zh">一键提纯归档</span><span class="lang-en">Extract Offline</span>';
+          ocrFeedback.textContent = parsed
+            ? (isEn() ? "Parsed completely on-device: secret password isolated and expiry date linked." : "端侧离线提纯完成：密码已抽离至加密字段，到期日已挂载至预警雷达。")
+            : "";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隐私政策 · 期匣 ZeroCue</title>
+  <meta name="description" content="期匣 (ZeroCue) 隐私政策：100% 纯离线本机加密运行，零数据收集、零云端上传、零第三方追踪。">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-title-zh="隐私政策 · {zh} {en}" data-title-en="Privacy Policy · {en}">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-icon" src="assets/app-icon.png" alt="ZeroCue App Icon" width="34" height="34">
+        <span class="brand-wordmark">
+          <span class="lang-zh" data-brand-zh>期匣</span>
+          <span class="lang-en" data-brand-en>ZeroCue</span>
+          <span class="brand-wordmark-sub lang-zh" data-brand-en>ZeroCue</span>
+        </span>
+      </a>
+      <nav class="nav-cluster" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li>
+            <a href="index.html">
+              <span class="lang-zh">概览</span>
+              <span class="lang-en">Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="privacy.html" aria-current="page">
+              <span class="lang-zh">隐私政策</span>
+              <span class="lang-en">Privacy</span>
+            </a>
+          </li>
+          <li>
+            <a href="support.html">
+              <span class="lang-zh">技术支持</span>
+              <span class="lang-en">Support</span>
+            </a>
+          </li>
+        </ul>
+        <div class="lang-segment" role="group" aria-label="Language">
+          <button type="button" data-lang-switch="zh" class="is-active" aria-pressed="true">中文</button>
+          <button type="button" data-lang-switch="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <div class="container doc-layout">
+      <aside class="doc-toc" aria-label="Table of Contents">
+        <p class="doc-toc-title">
+          <span class="lang-zh">目录</span>
+          <span class="lang-en">Contents</span>
+        </p>
+        <ul>
+          <li><a href="#zero-collection"><span class="lang-zh">零数据收集声明</span><span class="lang-en">Zero Data Collection</span></a></li>
+          <li><a href="#local-storage"><span class="lang-zh">本地加密与存储</span><span class="lang-en">Local Encryption</span></a></li>
+          <li><a href="#permissions"><span class="lang-zh">系统权限说明</span><span class="lang-en">Device Permissions</span></a></li>
+          <li><a href="#backup-deletion"><span class="lang-zh">备份与数据删除</span><span class="lang-en">Backup & Deletion</span></a></li>
+          <li><a href="#children-changes"><span class="lang-zh">变更与联系我们</span><span class="lang-en">Updates & Contact</span></a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-sheet">
+        <h1 class="doc-title">
+          <span class="lang-zh">隐私政策</span>
+          <span class="lang-en">Privacy Policy</span>
+        </h1>
+        <p class="doc-meta">
+          <span class="lang-zh">适用应用：<span data-brand-pair>期匣 ZeroCue</span> (iOS) · 生效与最近更新日期：<span data-effective-date-zh>2026 年 12 月 15 日</span></span>
+          <span class="lang-en">Applies to: <span data-brand-en>ZeroCue</span> (iOS) · Effective &amp; Last Updated: <span data-effective-date-en>December 15, 2026</span></span>
+        </p>
+
+        <section class="doc-section" id="zero-collection">
+          <h2>
+            <span class="lang-zh">一、我们不收集任何个人数据</span>
+            <span class="lang-en">1. Zero Data Collection</span>
+          </h2>
+          <p class="lang-zh"><span data-brand-zh>期匣</span>（<span data-brand-en>ZeroCue</span>）是一款 100% 纯离线运行的 iPhone 个人加密档案与到期提醒应用。我们不运营后端云端服务器，不要求注册账号，不收集、不存储、不传输、也不向任何第三方出售或共享你的个人数据、记录正文、密文、图片附件、设备标识符或使用行为统计。</p>
+          <p class="lang-en"><span data-brand-en>ZeroCue</span> is a 100% offline personal encrypted archive and expiry reminder app for iPhone. We operate no cloud servers, require no user accounts, and do not collect, transmit, sell, or share your records, secrets, images, device identifiers, diagnostics, or analytics with any third party.</p>
+          <p class="lang-zh">本应用不包含任何第三方统计分析、广告归因或崩溃上报 SDK，且源代码内不存在主动发起外部网络请求的代码，完全符合 Apple App Store 隐私营养标签的「不收集数据（Data Not Collected）」标准。</p>
+          <p class="lang-en">The app embeds zero third-party analytics, advertising, or crash-reporting SDKs, and contains no outbound networking code. This aligns directly with Apple's "Data Not Collected" App Privacy declaration.</p>
+        </section>
+
+        <section class="doc-section" id="local-storage">
+          <h2>
+            <span class="lang-zh">二、本机加密存储与防窥保护</span>
+            <span class="lang-en">2. On-Device Encryption & Protection</span>
+          </h2>
+          <ul class="lang-zh">
+            <li><strong>本机密文存储</strong>：你的全部档案记录、自定义分类、富文本样式及图片附件均仅加密保存在当前 iPhone 沙盒内的本地 SQLite 数据库中，采用苹果系统原生 CryptoKit 与 CommonCrypto 提供的 HKDF 密钥派生及 AES-256-GCM 认证加密，磁盘不保留明文。</li>
+            <li><strong>硬件生物识别绑定</strong>：主密钥存放于当前设备专属的系统钥匙串（ThisDeviceOnly），强制校验本人 Face ID 或 Touch ID，不随云备份外传，也不降级为普通锁屏密码。</li>
+            <li><strong>搜索与剪贴板隔离</strong>：标记为密文的字段绝不进入搜索索引；复制密文仅限本机剪贴板（不触发通用剪贴板跨设备同步），并默认在 30 秒后由系统自动清空；应用不会在启动或切回前台时自动读取你的剪贴板。</li>
+            <li><strong>本地脱敏提醒</strong>：到期本地通知与可选写入系统日历的占位提醒仅展示脱敏提示语，绝不包含账号、密码、证件号或私密备注内容。</li>
+          </ul>
+          <ul class="lang-en">
+            <li><strong>On-device encrypted database</strong>: All records, categories, rich text formatting, and image attachments stay inside your iPhone's local sandbox database, encrypted with HKDF-derived keys and AES-256-GCM using Apple's built-in CryptoKit and CommonCrypto frameworks.</li>
+            <li><strong>Device-only biometric key protection</strong>: The vault master key is stored in the local iOS Keychain with ThisDeviceOnly accessibility and biometric authentication (Face ID or Touch ID), never synced to external servers.</li>
+            <li><strong>Search &amp; clipboard isolation</strong>: Secret fields are excluded from full-text search indexes. Copying a secret sets local-only clipboard storage with automatic 30-second expiration, and the app never reads your clipboard automatically on launch or foreground resume.</li>
+            <li><strong>Anonymized local alerts</strong>: Local notifications and optional Calendar placeholders contain generic reminder notices only, never exposing account names, passwords, or private notes.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="permissions">
+          <h2>
+            <span class="lang-zh">三、系统权限用途明细</span>
+            <span class="lang-en">3. Device Permissions Used</span>
+          </h2>
+          <p class="lang-zh">所有系统权限均仅在用户主动触发相关功能时按需申请，全部数据处理均在你的 iPhone 本地完成，不会离开设备：</p>
+          <p class="lang-en">Permissions are requested strictly when you use the corresponding feature, and all processing happens entirely on your device:</p>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th><span class="lang-zh">权限名称</span><span class="lang-en">Permission</span></th>
+                <th><span class="lang-zh">本地用途说明</span><span class="lang-en">On-Device Purpose</span></th>
+                <th><span class="lang-zh">数据外传</span><span class="lang-en">Off-Device Transfer</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Face ID / Touch ID</td>
+                <td>
+                  <span class="lang-zh">用于验证本人身份以解锁本地加密档案及确认彻底删除等高危操作，生物特征由苹果系统安全隔区托管，应用无法读取生物特征数据。</span>
+                  <span class="lang-en">Verifies your identity to unlock the local vault and confirm permanent deletion. Biometric templates remain inside Apple's Secure Enclave and are never accessible to the app.</span>
+                </td>
+                <td><span class="lang-zh">无</span><span class="lang-en">None</span></td>
+              </tr>
+              <tr>
+                <td><span class="lang-zh">照片图库（可选）</span><span class="lang-en">Photo Library (Optional)</span></td>
+                <td>
+                  <span class="lang-zh">仅在你主动选择图片附件或使用端侧截图识字（Apple VisionKit / Vision）时读取所选图片，原图仅在本机加密保存。</span>
+                  <span class="lang-en">Used only when you manually select images to attach or run on-device Apple VisionKit/Vision text recognition. Selected images are encrypted locally.</span>
+                </td>
+                <td><span class="lang-zh">无</span><span class="lang-en">None</span></td>
+              </tr>
+              <tr>
+                <td><span class="lang-zh">通知（可选）</span><span class="lang-en">Notifications (Optional)</span></td>
+                <td>
+                  <span class="lang-zh">用于在本地按时推送脱敏的证件与订阅到期提醒及更新桌面角标计数。</span>
+                  <span class="lang-en">Schedules strictly anonymized local reminders for upcoming document and subscription expirations and updates the app badge count.</span>
+                </td>
+                <td><span class="lang-zh">无</span><span class="lang-en">None</span></td>
+              </tr>
+              <tr>
+                <td><span class="lang-zh">日历仅写入（可选）</span><span class="lang-en">Calendar Write-Only (Optional)</span></td>
+                <td>
+                  <span class="lang-zh">仅在你主动点击同步日历时写入一条脱敏到期占位日程，不读取你日历中的其他事件。</span>
+                  <span class="lang-en">Used only when you explicitly add an anonymized expiry placeholder event to your Calendar. Existing calendar events are never read.</span>
+                </td>
+                <td><span class="lang-zh">无</span><span class="lang-en">None</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" id="backup-deletion">
+          <h2>
+            <span class="lang-zh">四、加密备份、控制权与彻底删除</span>
+            <span class="lang-en">4. Encrypted Backups, Control &amp; Deletion</span>
+          </h2>
+          <p class="lang-zh">你对本机数据拥有 100% 完全控制权。你可以随时在应用内「安全锁」页面将全部档案与加密图片导出为口令加密的 .aivault 备份文件（采用 600,000 轮 PBKDF2-HMAC-SHA256 与 AES-256-GCM），由你自行决定存放在本机「文件」或其他自控介质中。我们无法接触你的备份文件或找回你设置的备份口令。</p>
+          <p class="lang-en">You retain full control of your data at all times. You may export a passphrase-protected .aivault archive (600,000-round PBKDF2-HMAC-SHA256 + AES-256-GCM) to your chosen Files location. We never have access to your backups or passphrase.</p>
+          <p class="lang-zh">如需彻底删除数据，你可以在应用内删除记录并清空「最近删除」回收站，或直接从 iPhone 卸载本应用。卸载后，应用沙盒内的全部本地加密数据库与附件将被 iOS 系统立即清除。</p>
+          <p class="lang-en">To permanently erase your data, delete entries and empty the Recently Deleted bin inside the app, or uninstall the app from your iPhone. Uninstalling removes the app's encrypted local database and attachments from the device.</p>
+        </section>
+
+        <section class="doc-section" id="children-changes">
+          <h2>
+            <span class="lang-zh">五、政策更新与联系我们</span>
+            <span class="lang-en">5. Policy Updates &amp; Contact</span>
+          </h2>
+          <p class="lang-zh">如本隐私政策未来因新增本地功能或法规要求而更新，我们将同步更新本页面顶部的生效日期并在应用内隐私说明中保持一致。由于我们不收集任何联系方式，我们无法也无需向你发送营销邮件。</p>
+          <p class="lang-en">If this policy is updated for new on-device features or legal requirements, we will update the effective date at the top of this page and keep the in-app privacy statement synchronized.</p>
+          <p class="lang-zh">如对本隐私政策或数据安全机制有任何疑问，请通过电子邮件联系开发者：<a data-support-email href="mailto:canaceczl@gmail.com">canaceczl@gmail.com</a>。</p>
+          <p class="lang-en">If you have any questions regarding this Privacy Policy or our offline security design, please contact us at <a data-support-email href="mailto:canaceczl@gmail.com">canaceczl@gmail.com</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="lang-zh">© 2026 <span data-brand-zh>期匣</span> (<span data-brand-en>ZeroCue</span>).</span>
+        <span class="lang-en">© 2026 <span data-brand-en>ZeroCue</span>.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span class="lang-zh">返回首页</span><span class="lang-en">Home</span></a>
+        <a href="support.html"><span class="lang-zh">技术支持</span><span class="lang-en">Support</span></a>
+        <a data-support-email href="mailto:canaceczl@gmail.com">canaceczl@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="brand-config.js"></script>
+</body>
+</html>

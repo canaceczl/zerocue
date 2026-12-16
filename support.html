@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>技术支持 · 期匣 ZeroCue</title>
+  <meta name="description" content="期匣 (ZeroCue) 技术支持、常见问题、.aivault 加密备份搬家指南与开发者联系通道。">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-title-zh="技术支持 · {zh} {en}" data-title-en="Support · {en}">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-icon" src="assets/app-icon.png" alt="ZeroCue App Icon" width="34" height="34">
+        <span class="brand-wordmark">
+          <span class="lang-zh" data-brand-zh>期匣</span>
+          <span class="lang-en" data-brand-en>ZeroCue</span>
+          <span class="brand-wordmark-sub lang-zh" data-brand-en>ZeroCue</span>
+        </span>
+      </a>
+      <nav class="nav-cluster" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li>
+            <a href="index.html">
+              <span class="lang-zh">概览</span>
+              <span class="lang-en">Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="privacy.html">
+              <span class="lang-zh">隐私政策</span>
+              <span class="lang-en">Privacy</span>
+            </a>
+          </li>
+          <li>
+            <a href="support.html" aria-current="page">
+              <span class="lang-zh">技术支持</span>
+              <span class="lang-en">Support</span>
+            </a>
+          </li>
+        </ul>
+        <div class="lang-segment" role="group" aria-label="Language">
+          <button type="button" data-lang-switch="zh" class="is-active" aria-pressed="true">中文</button>
+          <button type="button" data-lang-switch="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <div class="container doc-layout">
+      <aside class="doc-toc" aria-label="Support Topics">
+        <p class="doc-toc-title">
+          <span class="lang-zh">支持主题</span>
+          <span class="lang-en">Help Topics</span>
+        </p>
+        <ul>
+          <li><a href="#contact"><span class="lang-zh">联系开发者</span><span class="lang-en">Contact Support</span></a></li>
+          <li><a href="#migration"><span class="lang-zh">换机与加密备份</span><span class="lang-en">Backup &amp; Migration</span></a></li>
+          <li><a href="#faq"><span class="lang-zh">常见问题解答</span><span class="lang-en">FAQ</span></a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-sheet">
+        <h1 class="doc-title">
+          <span class="lang-zh">技术支持与使用帮助</span>
+          <span class="lang-en">Support &amp; Help Center</span>
+        </h1>
+        <p class="doc-meta">
+          <span class="lang-zh">适用系统：iOS 17.0 及以上（全面适配 iPhone 常规屏与折叠屏） · 响应时间：通常 24 至 48 小时内回复邮件</span>
+          <span class="lang-en">Requires iOS 17.0 or later (supports standard iPhone and foldable displays) · Typical email response within 24 to 48 hours</span>
+        </p>
+
+        <section class="doc-section" id="contact">
+          <h2>
+            <span class="lang-zh">直接联系我们</span>
+            <span class="lang-en">Contact Developer</span>
+          </h2>
+          <p class="lang-zh">遇到使用问题、异常反馈或功能建议时，欢迎直接发送邮件至 <a data-support-email href="mailto:canaceczl@gmail.com">canaceczl@gmail.com</a>。为方便我们快速复现，请在邮件中注明你的 iPhone 机型、iOS 系统版本以及问题复现步骤（切勿在邮件中发送你的真实密码、证件号或加密备份文件）。</p>
+          <p class="lang-en">For bug reports, questions, or feature suggestions, email us directly at <a data-support-email href="mailto:canaceczl@gmail.com">canaceczl@gmail.com</a>. Please include your iPhone model, iOS version, and steps to reproduce. Never send real passwords, ID numbers, or backup files via email.</p>
+          <p style="margin-top: 20px;">
+            <a class="btn-primary" data-support-mailto href="mailto:canaceczl@gmail.com">
+              <span class="lang-zh">发送支持邮件</span>
+              <span class="lang-en">Email Support</span>
+            </a>
+          </p>
+        </section>
+
+        <section class="doc-section" id="migration">
+          <h2>
+            <span class="lang-zh">换机或重装前如何搬家（.aivault 加密备份）</span>
+            <span class="lang-en">Migrating to a New iPhone (.aivault Backup)</span>
+          </h2>
+          <p class="lang-zh">因为本应用坚持 100% 零云端服务器，你的档案和主密钥仅保存在当前这台手机。在更换新 iPhone、刷机或卸载重装前，请按以下三步完成无损搬家：</p>
+          <p class="lang-en">Because the app operates strictly offline without cloud sync, your encrypted vault stays only on your current device. Before switching phones or reinstalling, follow these steps:</p>
+          <ul class="lang-zh">
+            <li><strong>第一步（导出备份）</strong>：打开首页左上角「安全锁」，点击「导出加密备份」，设置一个你牢记的高强度备份口令，并将生成的 .aivault 文件保存到「我的 iPhone」或你信任的加密介质。</li>
+            <li><strong>第二步（传至新机）</strong>：通过隔空投送（AirDrop）或本地文件将 .aivault 文件传输到新 iPhone。</li>
+            <li><strong>第三步（恢复入库）</strong>：在新 iPhone 打开应用，进入「安全锁」或「导入」选择该 .aivault 文件，输入备份口令，即可离线解密并自动去重恢复全部记录、自定义分类与加密图片附件。</li>
+          </ul>
+          <ul class="lang-en">
+            <li><strong>Step 1 (Export)</strong>: Open Security &amp; Backup from the top bar, tap Export Encrypted Backup, choose a memorable passphrase, and save the .aivault file to Files.</li>
+            <li><strong>Step 2 (Transfer)</strong>: Transfer the .aivault archive to your new iPhone via AirDrop or local file transfer.</li>
+            <li><strong>Step 3 (Restore)</strong>: Open the app on your new iPhone, select the .aivault file in Security &amp; Backup or Import, and enter your passphrase to restore all records, categories, and encrypted image attachments offline.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="faq">
+          <h2>
+            <span class="lang-zh">常见问题解答</span>
+            <span class="lang-en">Frequently Asked Questions</span>
+          </h2>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                <span class="lang-zh">为什么应用不提供云端同步或账号找回？</span>
+                <span class="lang-en">Why is there no cloud account or password recovery?</span>
+              </summary>
+              <div class="faq-answer">
+                <span class="lang-zh">本应用专为最高敏感度的个人关键档案设计。彻底移除服务器与账号体系，从架构根源杜绝云端数据库泄露、账号撞库或第三方分析追踪的风险。换机时请通过口令加密的 .aivault 备份文件离线迁移。</span>
+                <span class="lang-en">Removing cloud servers and user accounts eliminates server breaches and third-party tracking by design. Use passphrase-encrypted .aivault files whenever you need to move data between devices.</span>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="lang-zh">搜标题能搜到，为什么搜密码或密保原文搜不到？</span>
+                <span class="lang-en">Why do searches match titles and notes, but never match my passwords?</span>
+              </summary>
+              <div class="faq-answer">
+                <span class="lang-zh">这是刻意设计的零侧信道安全机制。所有标记为「密文」的字段绝不写入底层搜索索引，且搜索无结果时也不会给出「命中密文」之类的反查提示，防止他人在你的搜索框试探敏感内容。</span>
+                <span class="lang-en">This is an intentional zero-side-channel safeguard. Secret fields are strictly excluded from the search index and never reveal hints when a query matches hidden credentials.</span>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="lang-zh">忘记 .aivault 加密备份的口令怎么办？</span>
+                <span class="lang-en">What if I forget my .aivault backup passphrase?</span>
+              </summary>
+              <div class="faq-answer">
+                <span class="lang-zh">备份文件使用 600,000 轮 PBKDF2-HMAC-SHA256 与 AES-256-GCM 强加密，开发者无法也没有后门帮你解密。只要旧手机上的应用仍能正常打开，你可以随时在「安全锁」重新导出一个新的备份文件并设新口令。</span>
+                <span class="lang-en">Backups are sealed with 600,000-round PBKDF2 and AES-256-GCM with no developer backdoor. As long as your original device can still unlock the app, simply export a fresh backup with a new passphrase.</span>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="lang-zh">收不到到期提醒通知或桌面红点怎么排查？</span>
+                <span class="lang-en">Not receiving expiry notifications or badge alerts?</span>
+              </summary>
+              <div class="faq-answer">
+                <span class="lang-zh">请前往手机「设置」找到本应用，确认已开启「允许通知」与「标记（角标）」。此外，你也可以在应用内「安全锁」页直接点击「去系统设置」一键核查通知权限状态。</span>
+                <span class="lang-en">Open iOS Settings, locate the app, and confirm that Notifications and Badges are enabled. You can also jump directly to system notification settings from the in-app Security &amp; Backup screen.</span>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="lang-zh">怎么从苹果自带「备忘录」快速批量导入？</span>
+                <span class="lang-en">How do I import existing notes from Apple Notes?</span>
+              </summary>
+              <div class="faq-answer">
+                <span class="lang-zh">在首页顶栏点击「导入」，支持直接粘贴苹果备忘录图文内容（自动提取文字与原图）、选取本地文本或压缩包文件，以及选取相册截图做端侧离线识字。已加锁的系统备忘录需先在系统备忘录中解锁后再复制粘贴。</span>
+                <span class="lang-en">Tap Import on the home screen to paste mixed text and images from Apple Notes, import text files, or run on-device OCR on screenshots. Locked Apple Notes must be unlocked in Apple Notes before copying.</span>
+              </div>
+            </details>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="lang-zh">© 2026 <span data-brand-zh>期匣</span> (<span data-brand-en>ZeroCue</span>).</span>
+        <span class="lang-en">© 2026 <span data-brand-en>ZeroCue</span>.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span class="lang-zh">返回首页</span><span class="lang-en">Home</span></a>
+        <a href="privacy.html"><span class="lang-zh">隐私政策</span><span class="lang-en">Privacy Policy</span></a>
+        <a data-support-email href="mailto:canaceczl@gmail.com">canaceczl@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="brand-config.js"></script>
+</body>
+</html>
