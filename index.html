@@ -349,8 +349,8 @@
             <span class="lang-en">Zero networking is enforced at the code level</span>
           </h2>
           <p class="section-lead">
-            <span class="lang-zh">不设后端服务器，不嵌入统计或广告 SDK，也不请求无线数据权限。即使你永远开启飞行模式，所有功能依然完整运转。</span>
-            <span class="lang-en">There is no cloud backend, no analytics SDK, and no tracking code. Every single feature operates cleanly in Airplane Mode.</span>
+            <span class="lang-zh">不设后端服务器，没有云端账号库，连姓名、邮箱等元数据都无从泄露。所有加解密全部直接调用苹果系统原生框架，绝不自造黑盒算法；即使永远开启飞行模式，全功能依然完整运转。</span>
+            <span class="lang-en">With no cloud backend or user database, even account metadata like names and emails cannot leak. Every cryptographic primitive comes strictly from Apple's native frameworks—never custom crypto—and every feature runs cleanly in Airplane Mode.</span>
           </p>
           <div class="obsidian-icon-pair">
             <img src="assets/app-icon.png" alt="Light 2.5D Icon" width="72" height="72">
@@ -395,12 +395,22 @@
           </li>
           <li>
             <span class="obsidian-term">
-              <span class="lang-zh">备份标准</span>
-              <span class="lang-en">Backup format</span>
+              <span class="lang-zh">备份与归属</span>
+              <span class="lang-en">Data ownership</span>
             </span>
             <span class="obsidian-desc">
-              <span class="lang-zh">PBKDF2-HMAC-SHA256 600,000 轮密钥派生 + AES-256-GCM 完整性校验</span>
-              <span class="lang-en">PBKDF2-HMAC-SHA256 (600,000 iterations) + AES-256-GCM authenticated archive</span>
+              <span class="lang-zh">随时导出 PBKDF2（60 万轮）+ AES-256-GCM 加密的 .aivault 备份，零平台绑架</span>
+              <span class="lang-en">Export portable .aivault archives (600,000-round PBKDF2 + AES-256-GCM) anytime with zero lock-in</span>
+            </span>
+          </li>
+          <li>
+            <span class="obsidian-term">
+              <span class="lang-zh">标准算法</span>
+              <span class="lang-en">Cryptography</span>
+            </span>
+            <span class="obsidian-desc">
+              <span class="lang-zh">100% 苹果原生 CryptoKit / CommonCrypto 与安全隔区，绝不自造加密算法</span>
+              <span class="lang-en">Built solely on Apple CryptoKit, CommonCrypto, and Secure Enclave—no custom cryptography</span>
             </span>
           </li>
         </ul>

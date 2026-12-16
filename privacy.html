@@ -94,12 +94,14 @@
             <li><strong>本机密文存储</strong>：你的全部档案记录、自定义分类、富文本样式及图片附件均仅加密保存在当前 iPhone 沙盒内的本地 SQLite 数据库中，采用苹果系统原生 CryptoKit 与 CommonCrypto 提供的 HKDF 密钥派生及 AES-256-GCM 认证加密，磁盘不保留明文。</li>
             <li><strong>硬件生物识别绑定</strong>：主密钥存放于当前设备专属的系统钥匙串（ThisDeviceOnly），强制校验本人 Face ID 或 Touch ID，不随云备份外传，也不降级为普通锁屏密码。</li>
             <li><strong>搜索与剪贴板隔离</strong>：标记为密文的字段绝不进入搜索索引；复制密文仅限本机剪贴板（不触发通用剪贴板跨设备同步），并默认在 30 秒后由系统自动清空；应用不会在启动或切回前台时自动读取你的剪贴板。</li>
+            <li><strong>不自造加密算法，零云端元数据</strong>：本应用不自行发明或魔改任何加密算法，全部加解密、密钥派生与生物验证均严格调用苹果系统原生的 CryptoKit、CommonCrypto 与安全隔区框架；同时因为无注册账号与云端服务端，连客户姓名、邮箱、订阅记录等云端元数据也不存在泄露风险。</li>
             <li><strong>本地脱敏提醒</strong>：到期本地通知与可选写入系统日历的占位提醒仅展示脱敏提示语，绝不包含账号、密码、证件号或私密备注内容。</li>
           </ul>
           <ul class="lang-en">
             <li><strong>On-device encrypted database</strong>: All records, categories, rich text formatting, and image attachments stay inside your iPhone's local sandbox database, encrypted with HKDF-derived keys and AES-256-GCM using Apple's built-in CryptoKit and CommonCrypto frameworks.</li>
             <li><strong>Device-only biometric key protection</strong>: The vault master key is stored in the local iOS Keychain with ThisDeviceOnly accessibility and biometric authentication (Face ID or Touch ID), never synced to external servers.</li>
             <li><strong>Search &amp; clipboard isolation</strong>: Secret fields are excluded from full-text search indexes. Copying a secret sets local-only clipboard storage with automatic 30-second expiration, and the app never reads your clipboard automatically on launch or foreground resume.</li>
+            <li><strong>No custom cryptography &amp; zero cloud metadata</strong>: We never roll custom encryption algorithms—every cryptographic operation uses Apple's built-in CryptoKit, CommonCrypto, and Secure Enclave frameworks. With no servers or user accounts, even cloud-side metadata such as names or email addresses does not exist to be breached.</li>
             <li><strong>Anonymized local alerts</strong>: Local notifications and optional Calendar placeholders contain generic reminder notices only, never exposing account names, passwords, or private notes.</li>
           </ul>
         </section>

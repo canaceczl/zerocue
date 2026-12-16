@@ -126,6 +126,28 @@
 
             <details class="faq-item">
               <summary>
+                <span class="lang-zh">独立开发的离线工具安全吗？会不会不如大厂云端密码管理器？</span>
+                <span class="lang-en">Is an indie offline vault really as safe as a cloud password manager?</span>
+              </summary>
+              <div class="faq-answer">
+                <span class="lang-zh">正因为不设云端服务器与账号库，常见的云端数据库拖库、员工权限泄露用户姓名邮箱等元数据风险在架构上根本无从发生——开启飞行模式就能亲自验证它不发任何网络请求。同时，我们绝不自造土法加密，底层全部直接调用苹果系统原生的安全隔区、CryptoKit 与 CommonCrypto 标准算法（HKDF + AES-256-GCM，备份采用 60 万轮 PBKDF2），且数据随时可导出为 .aivault 加密包自行留存，不绑架任何平台。</span>
+                <span class="lang-en">Because there are no cloud servers or account databases, server breaches and cloud metadata leaks (such as exposed names or email addresses) cannot happen by design—you can verify zero network traffic directly in Airplane Mode. We never roll custom cryptography: everything relies strictly on Apple's built-in Secure Enclave, CryptoKit, and CommonCrypto standards (HKDF + AES-256-GCM, plus 600,000-round PBKDF2 for .aivault backups), and you can export your encrypted archive anytime with zero lock-in.</span>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="lang-zh">除了证件和会员，适合存 2FA 恢复码、API Key 或域名证书吗？</span>
+                <span class="lang-en">Can I store 2FA recovery codes, API keys, or domain renewals?</span>
+              </summary>
+              <div class="faq-answer">
+                <span class="lang-zh">非常适合作为手机端的离线灾备底本与轮换提醒。你可以把恢复码、备用密钥或域名/服务器续费信息放入加密字段（默认掩码且绝不进搜索索引），再挂上 90 天或年度提醒，到期前自动提示续费或轮换。本应用专注本机私密档案与提醒，不提供浏览器自动填充或命令行密钥注入。</span>
+                <span class="lang-en">Yes—it works well as an offline backup ledger and rotation radar on your iPhone. Store recovery codes or backup keys in masked secret fields (excluded from search) and attach 90-day or annual expiry reminders so nothing lapses silently. ZeroCue stays focused on offline archiving and reminders rather than browser autofill or CLI secret injection.</span>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
                 <span class="lang-zh">搜标题能搜到，为什么搜密码或密保原文搜不到？</span>
                 <span class="lang-en">Why do searches match titles and notes, but never match my passwords?</span>
               </summary>
